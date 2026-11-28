@@ -1,0 +1,24 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+require __DIR__ . '/../src/SubjectLint.php';
+
+use OneGTMLab\SubjectLint\SubjectLint;
+
+$args = array_slice($argv, 1);
+if ($args === [] || in_array($args[0], ['-h', '--help'], true)) {
+    fwrite(STDERR, "usage: subject-lint \"Your subject line\" [more subjects...]   (or pipe one subject per line)\nMore: https://www.onegtmlab.dev/glossary/cold-email\n");
+    exit(2);
+}
+$exit = 0;
+foreach ($args as $subject) {
+    $problems = SubjectLint::check($subject);
+    echo ($problems === [] ? 'PASS ' : 'FAIL ') . json_encode($subject, JSON_UNESCAPED_UNICODE) . "\n";
+    foreach ($problems as $x) {
+        echo "     - $x\n";
+    }
+    if ($problems !== []) {
+        $exit = 1;
+    }
+}
+exit($exit);
