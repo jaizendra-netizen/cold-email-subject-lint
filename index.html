@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cold-email-subject-lint | OneGTMLab</title>
+<meta name="description" content="PHP CLI and library that lints a cold email subject line: length, ALL CAPS, spam phrases, fake Re:, merge fields, MIT">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">cold-email-subject-lint</h1>
+<p dir="auto">A PHP command-line tool and library that lints a <a href="https://www.onegtmlab.dev/glossary/cold-email">cold email</a> subject line before it is sent:<br>
+length (60 characters), ALL CAPS words (4 letters or more), repeated punctuation, spam-trigger phrases, a fake <code class="notranslate">Re:</code> or <code class="notranslate">Fwd:</code> prefix and unfilled<br>
+merge fields such as <code class="notranslate">{{first_name}}</code> or <code class="notranslate">[First Name]</code>. Offline, no dependencies.<br>
+Built by <a href="https://www.onegtmlab.dev/glossary/cold-email">OneGTMLab</a> (GTM engineering for B2B teams).</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">composer require jaizendra-netizen/cold-email-subject-lint
+vendor/bin/subject-lint <span class="pl-s"><span class="pl-pds">"</span>A FREE audit for {{first_name}}!!<span class="pl-pds">"</span></span>
+<span class="pl-c"><span class="pl-c">#</span> FAIL "A FREE audit for {{first_name}}!!"</span>
+<span class="pl-c"><span class="pl-c">#</span>      - unfilled merge field</span>
+<span class="pl-c"><span class="pl-c">#</span>      - ALL CAPS word: FREE</span>
+<span class="pl-c"><span class="pl-c">#</span>      - repeated punctuation</span>
+<span class="pl-c"><span class="pl-c">#</span>      - spam-trigger phrase: free</span></pre></div>
+<p dir="auto">Exit code is 0 when every subject passes and 1 when any fails, so it can gate a send script. Why subject lines matter for<br>
+replies and deliverability: <a href="https://www.onegtmlab.dev/glossary/cold-email">cold email glossary entry</a>.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">php tests/run.php</pre></div>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/cold-email-subject-lint">github.com/jaizendra-netizen/cold-email-subject-lint</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

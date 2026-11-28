@@ -1,0 +1,10 @@
+{
+  "name": "cold-email-subject-lint",
+  "description": "PHP CLI and library that lints a cold email subject line: length, ALL CAPS, spam phrases, fake Re:, merge fields, MIT",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
